@@ -117,7 +117,6 @@ function renderCatalog() {
   document.getElementById("product-name").textContent = product.name;
   document.getElementById("product-price").textContent = money(product.price);
   document.getElementById("product-blurb").textContent = product.blurb;
-  document.getElementById("source-link").href = product.url;
   document.getElementById("specs").innerHTML = specRows(product)
     .map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`)
     .join("");
@@ -188,6 +187,24 @@ function bind() {
     document.querySelector(".menu-btn").setAttribute("aria-expanded", "false");
   });
 
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href="#catalog"]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    event.preventDefault();
+    scrollToCatalog();
+    if (location.hash !== "#catalog") history.pushState(null, "", "#catalog");
+  });
+
+  window.addEventListener("hashchange", () => {
+    if (location.hash === "#catalog") scrollToCatalog({ updateHash: false });
+  });
+
+  if (location.hash === "#catalog") {
+    requestAnimationFrame(() => scrollToCatalog({ updateHash: false }));
+  }
+
   document.body.addEventListener("click", (event) => {
     const finish = event.target.closest("[data-finish]");
     if (finish) {
@@ -234,6 +251,48 @@ function reduced() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+function scrollToCatalog() {
+  const catalog = document.getElementById("catalog");
+  const head = catalog.querySelector(".section-head");
+  const title = document.getElementById("catalog-title");
+  const volume = document.getElementById("volume-row");
+  const header = document.querySelector(".site-header");
+  catalog.classList.add("is-in");
+  catalog.style.transition = "none";
+  catalog.style.transform = "none";
+  catalog.style.opacity = "1";
+
+  const headerBottom = header.getBoundingClientRect().height;
+  const gap = 20;
+  const headTop = head.getBoundingClientRect().top + window.scrollY;
+  let top = headTop - headerBottom - gap;
+
+  const sticky = document.getElementById("sticky-cta");
+  const stickyOn =
+    sticky &&
+    getComputedStyle(sticky).display !== "none" &&
+    !sticky.classList.contains("is-hidden");
+  const visibleBottom = stickyOn ? sticky.getBoundingClientRect().top - 12 : window.innerHeight - 16;
+  const volumeBottom = volume.getBoundingClientRect().bottom + window.scrollY;
+  const titleTop = title.getBoundingClientRect().top + window.scrollY;
+  const projectedVolumeBottom = volumeBottom - top;
+
+  if (projectedVolumeBottom > visibleBottom) {
+    const needed = volumeBottom - visibleBottom;
+    const maxTopKeepingTitle = titleTop - headerBottom - gap;
+    top = needed <= maxTopKeepingTitle ? needed : top;
+  }
+
+  catalog.style.transition = "";
+  catalog.style.transform = "";
+  catalog.style.opacity = "";
+
+  window.scrollTo({
+    top: Math.max(0, Math.round(top)),
+    behavior: reduced() ? "auto" : "smooth",
+  });
+}
+
 function watchOrderBar() {
   const order = document.getElementById("order");
   const sticky = document.getElementById("sticky-cta");
@@ -244,6 +303,32 @@ function watchOrderBar() {
     { threshold: 0.18 }
   );
   orderObserver.observe(order);
+}
+
+function setupHeroVideo() {
+  const video = document.querySelector(".hero-video");
+  if (!video) return;
+  const phone = window.matchMedia("(max-width: 759px)");
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const sync = () => {
+    const allow = phone.matches && !motion.matches;
+    if (allow) {
+      if (video.getAttribute("src") !== "/video/hero-mobile.mp4") {
+        video.src = "/video/hero-mobile.mp4";
+      }
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      video.play().catch(() => {});
+      return;
+    }
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+  };
+  phone.addEventListener("change", sync);
+  motion.addEventListener("change", sync);
+  sync();
 }
 
 function setupMotion() {
@@ -274,4 +359,5 @@ document.getElementById("mode-panel").innerHTML = `<p>${modes.pressure}</p>`;
 bind();
 renderCatalog();
 watchOrderBar();
+setupHeroVideo();
 setupMotion();
