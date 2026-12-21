@@ -11,6 +11,7 @@
   --shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
   --radius: 28px;
   --header: 74px;
+  --sticky-clearance: 0px;
   color-scheme: dark;
 }
 
@@ -19,6 +20,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header) + 12px);
+  scroll-padding-bottom: var(--sticky-clearance);
 }
 
 body {
@@ -499,7 +501,7 @@ h2 {
   outline-offset: 3px;
 }
 
-.pot span { display: block; font-size: 0.78rem; color: var(--muted); }
+.pot span { display: block; font-size: 0.72rem; line-height: 1.3; color: var(--muted); }
 .pot strong { display: block; font-size: 0.86rem; }
 
 .why-grid, .info-grid, .extras {
@@ -641,6 +643,11 @@ h2 {
 }
 
 @media (min-width: 760px) {
+  .scale {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  .scale-hint { display: none; }
   .nav, .header-phone { display: flex; }
   .header-call, .menu-btn, .mobile-nav { display: none !important; }
   .hero-grid { grid-template-columns: 1.3fr 0.7fr; align-items: end; }
@@ -658,12 +665,49 @@ h2 {
 @media (min-width: 1100px) {
   .why-grid { grid-template-columns: repeat(4, 1fr); }
   .info-grid { grid-template-columns: repeat(3, 1fr); }
-  .scale-hint { display: none; }
+  .scale {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .pot { width: 100px; }
 }
 
 @media (max-width: 759px) {
-  body { padding-bottom: 96px; }
-  html { scroll-padding-bottom: 96px; }
+  :root { --sticky-clearance: calc(118px + env(safe-area-inset-bottom, 0px)); }
+  body { padding-bottom: var(--sticky-clearance); }
+  .section,
+  .hero,
+  .strip,
+  .blurb,
+  .price-line,
+  .price,
+  .config-actions,
+  .config-panel,
+  .specs,
+  .volume-row,
+  .hero-actions,
+  .hero-stats,
+  .order-actions,
+  .order-pick,
+  .contact-card,
+  .extra,
+  .faq details,
+  .steps li,
+  .picker,
+  .scale,
+  .btn {
+    scroll-margin-bottom: var(--sticky-clearance);
+  }
+  .config-panel,
+  .hero-copy,
+  .order-grid {
+    padding-bottom: 8px;
+  }
+  .config-actions,
+  .order-actions,
+  .hero-actions {
+    padding-bottom: 12px;
+  }
   .brand small { display: none; }
   .brand strong { font-size: 0.78rem; }
   .hero { min-height: auto; }

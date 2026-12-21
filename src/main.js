@@ -148,7 +148,7 @@ function renderScale() {
   document.getElementById("scale").innerHTML = list
     .map((item) => {
       const diameter = Number.parseInt(item.center, 10);
-      const size = Number.isFinite(diameter) ? 46 + Math.round((diameter / max) * 58) : 108;
+      const size = Number.isFinite(diameter) ? 36 + Math.round((diameter / max) * 48) : 84;
       const active = item.volume === state.volume ? " is-active" : "";
       const finish = item.finish === "combo" ? " is-combo" : "";
       const label = item.center ? item.center : "габарити уточнюються";
