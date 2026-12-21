@@ -103,11 +103,18 @@ h1, h2, h3, .price, .brand-mark {
 .brand-mark {
   width: 38px;
   height: 38px;
-  border-radius: 14px;
-  background:
-    radial-gradient(circle at 30% 30%, #f0b15a, transparent 40%),
-    linear-gradient(160deg, #8d4e28, #d0894c 55%, #3a2418);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #1a120d;
+  box-shadow: inset 0 0 0 1px rgba(240, 177, 90, 0.5);
+}
+
+.brand-mark img {
+  width: 22px;
+  height: 28px;
+  object-fit: contain;
 }
 
 .nav {
