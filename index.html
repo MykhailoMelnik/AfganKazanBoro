@@ -53,7 +53,10 @@
     <main>
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-media" aria-hidden="true">
-          <img src="/images/hero.webp" alt="" width="1600" height="894" />
+          <picture>
+            <source media="(min-width: 760px)" srcset="/images/desktop-hero.jpg" />
+            <img src="/images/hero.webp" alt="" width="1600" height="894" />
+          </picture>
           <video class="hero-video" muted loop playsinline preload="none" poster="/images/hero.webp"></video>
         </div>
         <div class="hero-shade" aria-hidden="true"></div>
@@ -77,13 +80,6 @@
               <li><strong>3–80 л</strong><span>лінійка об'ємів</span></li>
             </ul>
           </div>
-          <aside class="hero-card">
-            <img src="/images/category.webp" alt="Комбінований афганський казан RASHKO BABA" width="750" height="1000" />
-            <div>
-              <p>Комбінований і чорний</p>
-              <strong>від 2 400 грн</strong>
-            </div>
-          </aside>
         </div>
       </section>
 
@@ -104,27 +100,30 @@
             </div>
 
             <div class="config-panel">
-              <div class="finish-switch" role="group" aria-label="Покриття казана">
-                <button type="button" class="chip is-active" data-finish="combo">Комбінований</button>
-                <button type="button" class="chip" data-finish="black">Чорний</button>
-              </div>
-              <p class="finish-note" id="finish-note"></p>
-
-              <div class="volume-row" id="volume-row" role="group" aria-label="Об'єм казана"></div>
-
-              <div class="price-line">
-                <div>
-                  <p class="sku" id="sku-label">KN071</p>
-                  <h3 id="product-name">Афганський казан комбінований 15л RASHKO BABA</h3>
+              <div class="config-pick">
+                <div class="finish-switch" role="group" aria-label="Покриття казана">
+                  <button type="button" class="chip is-active" data-finish="combo">Комбінований</button>
+                  <button type="button" class="chip" data-finish="black">Чорний</button>
                 </div>
-                <p class="price" id="product-price">3 530 грн</p>
+                <p class="finish-note" id="finish-note"></p>
+                <div class="volume-row" id="volume-row" role="group" aria-label="Об'єм казана"></div>
               </div>
-              <p class="blurb" id="product-blurb"></p>
 
-              <dl class="specs" id="specs"></dl>
+              <div class="config-detail">
+                <div class="price-line">
+                  <div>
+                    <p class="sku" id="sku-label">KN071</p>
+                    <h3 id="product-name">Афганський казан комбінований 15л RASHKO BABA</h3>
+                  </div>
+                  <p class="price" id="product-price">3 530 грн</p>
+                </div>
+                <p class="blurb" id="product-blurb"></p>
 
-              <div class="config-actions">
-                <a class="btn btn-primary" id="order-selected" href="#order">Замовити цей казан</a>
+                <dl class="specs" id="specs"></dl>
+
+                <div class="config-actions">
+                  <a class="btn btn-primary" id="order-selected" href="#order">Замовити цей казан</a>
+                </div>
               </div>
             </div>
           </div>

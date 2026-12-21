@@ -341,7 +341,7 @@ function setupMotion() {
     spark.style.animationDuration = `${6 + (i % 4)}s`;
     embers.appendChild(spark);
   }
-  const nodes = document.querySelectorAll(".section, .hero-copy, .hero-card");
+  const nodes = document.querySelectorAll(".section, .hero-copy");
   nodes.forEach((node) => node.classList.add("reveal"));
   const observer = new IntersectionObserver(
     (entries) => {
