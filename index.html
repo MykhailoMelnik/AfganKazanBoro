@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Афганські казани Rashko Baba — Picnic-shop</title>
+    <meta
+      name="description"
+      content="Афганські казани RASHKO BABA: комбіновані та чорні, від 3 до 80 літрів. Товстостінний казан-скороварка з Афганістану. Замовлення в Picnic-shop, Кам'янець-Подільський."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#catalog">До каталогу</a>
+
+    <header class="site-header" id="top">
+      <div class="wrap header-inner">
+        <a class="brand" href="#top" aria-label="На початок сторінки">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>
+            <strong>RASHKO BABA</strong>
+            <small>Picnic-shop</small>
+          </span>
+        </a>
+        <nav class="nav" aria-label="Розділи сторінки">
+          <a href="#catalog">Каталог</a>
+          <a href="#sizes">Об'єм</a>
+          <a href="#why">Чому він</a>
+          <a href="#order">Замовлення</a>
+        </nav>
+        <a class="header-phone" href="tel:+380981000673">098 100 06 73</a>
+        <a class="header-call" href="tel:+380981000673">Дзвінок</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav">
+          Меню
+        </button>
+      </div>
+      <nav class="mobile-nav" id="mobile-nav" hidden>
+        <a href="#catalog">Каталог</a>
+        <a href="#sizes">Об'єм</a>
+        <a href="#why">Чому він</a>
+        <a href="#use">Як готувати</a>
+        <a href="#order">Замовлення</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-media" aria-hidden="true">
+          <img src="/images/hero.webp" alt="" width="1600" height="894" />
+        </div>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="embers" aria-hidden="true"></div>
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Афганістан · харчовий алюміній · 6–12 мм</p>
+            <h1 id="hero-title">Казан, у якому вогонь працює під тиском</h1>
+            <p class="lead">
+              Оригінальні афганські казани RASHKO BABA поєднують скороварку, класичний казан, жаровню
+              і пароварку. Робочий тиск 1,5 атм і температура до 120 °C — м'ясо, плов і наваристі супи
+              готуються швидше й лишаються соковитими.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#catalog">Обрати об'єм</a>
+              <a class="btn btn-ghost" href="tel:+380981000673">Зателефонувати</a>
+            </div>
+            <ul class="hero-stats">
+              <li><strong>1,5 атм</strong><span>робочий тиск</span></li>
+              <li><strong>120 °C</strong><span>температура</span></li>
+              <li><strong>3–80 л</strong><span>лінійка об'ємів</span></li>
+            </ul>
+          </div>
+          <aside class="hero-card">
+            <img src="/images/category.webp" alt="Комбінований афганський казан RASHKO BABA" width="750" height="1000" />
+            <div>
+              <p>Комбінований і чорний</p>
+              <strong>від 2 400 грн</strong>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="strip" aria-label="Коротко про казан">
+        <div class="wrap strip-row">
+          <p>Багаття, мангал, піч під казан, газ і електроплита</p>
+          <p>Кришка з клапанами скидання тиску</p>
+          <p>Доставка по Україні</p>
+        </div>
+      </section>
+
+      <section class="section" id="catalog" aria-labelledby="catalog-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Вітрина</p>
+            <h2 id="catalog-title">Оберіть покриття і літраж</h2>
+            <p>
+              Ціни та характеристики — з карток товарів Picnic-shop. Фактичний об'єм менший за номінальний,
+              бо під тиском потрібен запас під парову подушку.
+            </p>
+          </div>
+
+          <div class="config">
+            <div class="config-visual">
+              <div class="photo-stage">
+                <img id="main-photo" src="/images/products/KN071-0.webp" alt="Афганський казан комбінований 15л RASHKO BABA" width="1100" height="1100" />
+                <div class="photo-badge" id="photo-badge">15 л</div>
+              </div>
+              <div class="thumbs" id="thumbs" role="list"></div>
+            </div>
+
+            <div class="config-panel">
+              <div class="finish-switch" role="group" aria-label="Покриття казана">
+                <button type="button" class="chip is-active" data-finish="combo">Комбінований</button>
+                <button type="button" class="chip" data-finish="black">Чорний</button>
+              </div>
+              <p class="finish-note" id="finish-note"></p>
+
+              <div class="volume-row" id="volume-row" role="group" aria-label="Об'єм казана"></div>
+
+              <div class="price-line">
+                <div>
+                  <p class="sku" id="sku-label">KN071</p>
+                  <h3 id="product-name">Афганський казан комбінований 15л RASHKO BABA</h3>
+                </div>
+                <p class="price" id="product-price">3 530 грн</p>
+              </div>
+              <p class="stock" id="stock-label">У картці магазину: в наявності</p>
+              <p class="blurb" id="product-blurb"></p>
+
+              <dl class="specs" id="specs"></dl>
+
+              <div class="config-actions">
+                <a class="btn btn-primary" id="order-selected" href="#order">Замовити цей казан</a>
+                <a class="btn btn-ghost" id="source-link" href="https://picnic-client.vercel.app/uk/products/afhans-kyy-kazan-kombinovanyy-15l-rashko-baba-kn071" target="_blank" rel="noreferrer">Картка в магазині</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="sizes" aria-labelledby="sizes-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Підбір</p>
+            <h2 id="sizes-title">Який об'єм на вашу компанію</h2>
+            <p>Орієнтири взяті з описів товарів на сайті магазину. Під тиском казан заповнюють не більше ніж на 2/3 фактичного об'єму.</p>
+          </div>
+
+          <div class="picker">
+            <label for="guests">Скільки людей за столом</label>
+            <div class="picker-row">
+              <input id="guests" type="range" min="1" max="50" value="6" />
+              <output id="guests-out" for="guests">6</output>
+            </div>
+            <p class="recommend" id="recommend"></p>
+          </div>
+
+          <p class="scale-hint">Гортайте ряд, щоб порівняти всі об'єми.</p>
+          <div class="scale" id="scale" aria-live="polite"></div>
+          <p class="scale-note">
+            Порівняння силуетів спирається на діаметр центральної частини з карток товарів. Для 50 л і 80 л
+            магазин пише, що фактичний об'єм, габарити й вага уточнюються під партію — ці моделі на шкалі не масштабуються.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="why" aria-labelledby="why-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Метал і жар</p>
+            <h2 id="why-title">Чому цей казан беруть для вогню</h2>
+          </div>
+          <div class="why-grid">
+            <article>
+              <span>01</span>
+              <h3>Товсті стінки</h3>
+              <p>Харчовий алюміній зі стінками 6–12 мм тримає тепло і знижує ризик підгоряння на відкритому вогні.</p>
+            </article>
+            <article>
+              <span>02</span>
+              <h3>Тиск 1,5 атм</h3>
+              <p>Герметична кришка з гвинтовим затискачем піднімає температуру до 120 °C. Жорстке м'ясо, рулька й бобові готуються швидше.</p>
+            </article>
+            <article>
+              <span>03</span>
+              <h3>Клапани на кришці</h3>
+              <p>Робочі клапани тримають режим, аварійний скидає зайвий тиск. Кришку відкривають лише після повного виходу пари.</p>
+            </article>
+            <article>
+              <span>04</span>
+              <h3>Два характери</h3>
+              <p>Комбінований — темне покриття і полірований пояс. Чорний — суцільне термостійке покриття, яке ховає кіптяву багаття.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="use" aria-labelledby="use-title">
+        <div class="wrap use-layout">
+          <div>
+            <p class="eyebrow">Чотири режими</p>
+            <h2 id="use-title">Один казан — чотири способи готувати</h2>
+            <p class="use-lead">Так описує режими сам магазин у картках RASHKO BABA.</p>
+            <div class="modes" role="tablist" aria-label="Режими приготування">
+              <button type="button" class="mode is-active" role="tab" aria-selected="true" data-mode="pressure">Скороварка</button>
+              <button type="button" class="mode" role="tab" aria-selected="false" data-mode="kazan">Казан</button>
+              <button type="button" class="mode" role="tab" aria-selected="false" data-mode="roast">Жаровня</button>
+              <button type="button" class="mode" role="tab" aria-selected="false" data-mode="steam">Пароварка</button>
+            </div>
+            <div class="mode-panel" id="mode-panel" role="tabpanel"></div>
+          </div>
+          <ol class="steps">
+            <li>
+              <strong>Перший запуск</strong>
+              <span>Промити теплою водою з м'яким засобом і прокип'ятити воду з олією або лимонною кислотою чи оцтом.</span>
+            </li>
+            <li>
+              <strong>Під тиском</strong>
+              <span>Заповнювати не більше ніж на 2/3 фактичного об'єму. Після вогню дати постояти 5–10 хвилин.</span>
+            </li>
+            <li>
+              <strong>Відкриття</strong>
+              <span>Підняти клапани, дочекатися, поки стихне шипіння, і лише тоді відкручувати гвинт. Руки й обличчя тримати далі від пари.</span>
+            </li>
+            <li>
+              <strong>Догляд</strong>
+              <span>Мити вручну, без посудомийки й абразивів. Зберігати з нещільно прикритою кришкою.</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="extras" aria-labelledby="extras-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">До казана</p>
+            <h2 id="extras-title">Супутні товари з карток магазину</h2>
+            <p id="extras-lead">Підставка, ущільнювач і кухонне приладдя, які магазин пропонує до обраного об'єму.</p>
+          </div>
+          <div class="extras" id="extras-list"></div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="delivery" aria-labelledby="delivery-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Отримання</p>
+            <h2 id="delivery-title">Доставка й оплата</h2>
+          </div>
+          <div class="info-grid">
+            <article>
+              <h3>Післяплата</h3>
+              <p>Магазин відправляє товари по Україні післяплатою. Відділення Нової пошти, категорія вантажу до 35 кг.</p>
+            </article>
+            <article>
+              <h3>Передоплата</h3>
+              <p>За бажанням покупця. Для Укрпошти передоплата обов'язкова. Для виробів під замовлення магазин може попросити передплату.</p>
+            </article>
+            <article>
+              <h3>Термін</h3>
+              <p>Зазвичай 1–2 дні по Україні. Вартість доставки — за тарифом перевізника, її оплачує замовник.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq" aria-labelledby="faq-title">
+        <div class="wrap narrow">
+          <div class="section-head">
+            <p class="eyebrow">Питання</p>
+            <h2 id="faq-title">Перед замовленням</h2>
+          </div>
+          <div class="faq" id="faq-list"></div>
+        </div>
+      </section>
+
+      <section class="section order" id="order" aria-labelledby="order-title">
+        <div class="wrap order-grid">
+          <div>
+            <p class="eyebrow">Picnic-shop</p>
+            <h2 id="order-title">Замовити афганський казан</h2>
+            <p>
+              Назвіть модель і об'єм — менеджер підтвердить наявність, комплектацію і доставку.
+              Онлайн-кошика на цій сторінці немає: замовлення приймають телефоном або поштою.
+            </p>
+            <p class="order-pick" id="order-pick"></p>
+            <div class="order-actions">
+              <a class="btn btn-primary" href="tel:+380981000673">098 100 06 73</a>
+              <a class="btn btn-ghost" href="tel:+380634602027">063 460 20 27</a>
+              <a class="btn btn-ghost" id="mail-order" href="mailto:Picnicshop2019@gmail.com">Написати листа</a>
+              <button class="btn btn-ghost" type="button" id="copy-order">Скопіювати заявку</button>
+            </div>
+            <p class="copy-status" id="copy-status" role="status"></p>
+          </div>
+          <address class="contact-card">
+            <p>Україна, м. Кам'янець-Подільський</p>
+            <p><a href="mailto:Picnicshop2019@gmail.com">Picnicshop2019@gmail.com</a></p>
+            <p>Пн–Нд, 9:00–17:00</p>
+            <p>Графік узято з підвалу сайту магазину.</p>
+          </address>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>© 2026 Picnic-shop · афганські казани RASHKO BABA</p>
+        <a href="https://picnic-client.vercel.app/uk/categories/kazany-afhans-ki-rashko-baba">Каталог на сайті магазину</a>
+      </div>
+    </footer>
+
+    <div class="sticky-cta" id="sticky-cta">
+      <div>
+        <strong id="sticky-name">15 л · комбінований</strong>
+        <span id="sticky-price">3 530 грн</span>
+      </div>
+      <a class="btn btn-primary" href="#order">Замовити</a>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
