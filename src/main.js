@@ -68,14 +68,16 @@ function specRows(product) {
   const rows = [
     ["Для кого", `${product.people}, ${product.portions}`],
     ["Номінальний об'єм", `${product.volume} л`],
-    ["Фактичний об'єм", product.actualVolume || "уточнюється під партію"],
+  ];
+  if (product.actualVolume) rows.push(["Фактичний об'єм", product.actualVolume]);
+  rows.push(
     ["Матеріал", "алюміній"],
     ["Стінки", "6–12 мм"],
-    ["Тиск / температура", "1,5 атм / 120 °C"],
-    ["Вага", product.weight || "уточнюється"],
-    ["Висота", product.height || "уточнюється"],
-    ["Діаметр центру", product.center || "уточнюється"],
-  ];
+    ["Тиск / температура", "1,5 атм / 120 °C"]
+  );
+  if (product.weight) rows.push(["Вага", product.weight]);
+  if (product.height) rows.push(["Висота", product.height]);
+  if (product.center) rows.push(["Діаметр центру", product.center]);
   return rows;
 }
 
@@ -115,9 +117,6 @@ function renderCatalog() {
   document.getElementById("product-name").textContent = product.name;
   document.getElementById("product-price").textContent = money(product.price);
   document.getElementById("product-blurb").textContent = product.blurb;
-  document.getElementById("stock-label").textContent = product.madeToOrder
-    ? "У характеристиках магазину: під замовлення. На картці також стоїть позначка «В наявності» — наявність краще підтвердити дзвінком."
-    : "У картці магазину: в наявності";
   document.getElementById("source-link").href = product.url;
   document.getElementById("specs").innerHTML = specRows(product)
     .map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`)
@@ -148,15 +147,14 @@ function renderScale() {
   document.getElementById("scale").innerHTML = list
     .map((item) => {
       const diameter = Number.parseInt(item.center, 10);
-      const size = Number.isFinite(diameter) ? 36 + Math.round((diameter / max) * 48) : 84;
+      const size = Number.isFinite(diameter) ? 52 + Math.round((diameter / max) * 36) : 88;
       const active = item.volume === state.volume ? " is-active" : "";
       const finish = item.finish === "combo" ? " is-combo" : "";
-      const label = item.center ? item.center : "габарити уточнюються";
+      const label = item.center ? item.center : "";
       const unknown = item.center ? "" : " is-unknown";
-      return `<button type="button" class="pot${active}${finish}${unknown}" data-volume="${item.volume}" aria-pressed="${item.volume === state.volume}">
-        <span class="pot-body" style="width:${size}px;height:${Math.round(size * 1.15)}px"></span>
-        <strong>${item.volume} л</strong>
-        <span>${label}</span>
+      return `<button type="button" class="pot${active}${finish}${unknown}" data-volume="${item.volume}" aria-pressed="${item.volume === state.volume}" aria-label="${item.volume} літрів">
+        <span class="pot-body" style="width:${size}px;height:${Math.round(size * 1.15)}px"><strong>${item.volume} л</strong></span>
+        ${label ? `<span>${label}</span>` : ""}
       </button>`;
     })
     .join("");
@@ -174,8 +172,6 @@ function renderRecommend() {
 }
 
 function renderExtras(product) {
-  document.getElementById("extras-lead").textContent =
-    `До комплектації ${product.volume} л магазин показує такі додаткові товари. Наявність і сумісність підтверджуйте під час замовлення.`;
   document.getElementById("extras-list").innerHTML = extrasFor(product)
     .map(([name, price]) => `<article class="extra"><span>${name}</span><strong>${price}</strong></article>`)
     .join("");
@@ -185,11 +181,11 @@ function renderFaq() {
   const items = [
     [
       "Чому фактичний об'єм менший за цифру в назві?",
-      "Виробник маркує казан за загальним геометричним об'ємом. Під час готування під тиском має лишатися місце для парової подушки, тому корисний об'єм менший. Наприклад, у комбінованого 15 л фактичний об'єм — 10 л.",
+      "Під час готування під тиском має лишатися місце для парової подушки, тому корисний об'єм менший. Наприклад, у комбінованого 15 л фактичний об'єм — 10 л.",
     ],
     [
       "На чому можна готувати?",
-      "Магазин пише, що казани підходять для багаття, мангала, печі під казан, газової та електричної плити. На індукції потрібен феромагнітний адаптер, бо корпус алюмінієвий.",
+      "Казани підходять для багаття, мангала, печі під казан, газової та електричної плити. На індукції потрібен феромагнітний адаптер, бо корпус алюмінієвий.",
     ],
     [
       "Чи можна готувати без тиску?",
@@ -201,7 +197,7 @@ function renderFaq() {
     ],
     [
       "Чи можна мити в посудомийці?",
-      "Ні. Магазин радить мити вручну теплою водою з м'яким засобом без абразивів.",
+      "Ні. Виробник радить мити вручну теплою водою з м'яким засобом без абразивів.",
     ],
   ];
   document.getElementById("faq-list").innerHTML = items
