@@ -641,7 +641,7 @@ h2 {
   .brand strong { font-size: 0.78rem; }
   .section { padding: 40px 0; }
   .hero { min-height: auto; }
-  .hero-grid { padding: 22px 0 108px; }
+  .hero-grid { padding: 22px 0 40px; }
   .config-panel {
     display: contents;
     padding: 0;
