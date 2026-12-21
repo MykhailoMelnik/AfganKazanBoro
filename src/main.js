@@ -133,42 +133,7 @@ function renderCatalog() {
   );
   mail.href = `mailto:Picnicshop2019@gmail.com?subject=${subject}&body=${body}`;
 
-  renderScale();
   renderExtras(product);
-  renderRecommend();
-}
-
-function renderScale() {
-  const list = products.filter((item) => item.finish === state.finish);
-  const known = list
-    .map((item) => Number.parseInt(item.center, 10))
-    .filter((value) => Number.isFinite(value));
-  const max = Math.max(...known, 1);
-  document.getElementById("scale").innerHTML = list
-    .map((item) => {
-      const diameter = Number.parseInt(item.center, 10);
-      const size = Number.isFinite(diameter) ? 52 + Math.round((diameter / max) * 36) : 88;
-      const active = item.volume === state.volume ? " is-active" : "";
-      const finish = item.finish === "combo" ? " is-combo" : "";
-      const label = item.center ? item.center : "";
-      const unknown = item.center ? "" : " is-unknown";
-      return `<button type="button" class="pot${active}${finish}${unknown}" data-volume="${item.volume}" aria-pressed="${item.volume === state.volume}" aria-label="${item.volume} літрів">
-        <span class="pot-body" style="width:${size}px;height:${Math.round(size * 1.15)}px"><strong>${item.volume} л</strong></span>
-        ${label ? `<span>${label}</span>` : ""}
-      </button>`;
-    })
-    .join("");
-}
-
-function renderRecommend() {
-  const guests = Number(document.getElementById("guests").value);
-  document.getElementById("guests-out").value = String(guests);
-  const list = products
-    .filter((item) => item.finish === state.finish)
-    .sort((a, b) => a.volume - b.volume);
-  const fit = list.find((item) => guests <= item.peopleMax) || list[list.length - 1];
-  document.getElementById("recommend").textContent =
-    `Для ${guests} ${guests === 1 ? "людини" : "людей"} у ${state.finish === "combo" ? "комбінованому" : "чорному"} виконанні опис магазину вказує на ${fit.volume} л: ${fit.people}, ${fit.portions}. Ціна ${money(fit.price)}.`;
 }
 
 function renderExtras(product) {
@@ -237,9 +202,6 @@ function bind() {
       state.volume = Number(volume.dataset.volume);
       state.photo = 0;
       renderCatalog();
-      if (volume.classList.contains("pot")) {
-        document.getElementById("catalog").scrollIntoView({ behavior: reduced() ? "auto" : "smooth" });
-      }
     }
     const photo = event.target.closest("[data-photo]");
     if (photo) {
@@ -256,8 +218,6 @@ function bind() {
       document.getElementById("mode-panel").innerHTML = `<p>${modes[mode.dataset.mode]}</p>`;
     }
   });
-
-  document.getElementById("guests").addEventListener("input", renderRecommend);
 
   document.getElementById("copy-order").addEventListener("click", async () => {
     const status = document.getElementById("copy-status");
