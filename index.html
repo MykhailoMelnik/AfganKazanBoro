@@ -32,7 +32,7 @@
           </span>
         </a>
         <nav class="nav" aria-label="Розділи сторінки">
-          <a href="#catalog">Каталог</a>
+          <a href="#catalog">Вибір об'єму</a>
           <a href="#why">Чому він</a>
           <a href="#order">Замовлення</a>
         </nav>
@@ -43,7 +43,7 @@
         </button>
       </div>
       <nav class="mobile-nav" id="mobile-nav" hidden>
-        <a href="#catalog">Каталог</a>
+        <a href="#catalog">Вибір об'єму</a>
         <a href="#why">Чому він</a>
         <a href="#use">Як готувати</a>
         <a href="#order">Замовлення</a>
@@ -82,7 +82,6 @@
                 <img id="main-photo" src="/images/products/KN071-0.webp" alt="Афганський казан комбінований 15л RASHKO BABA" width="1100" height="1100" />
                 <div class="photo-badge" id="photo-badge">15 л</div>
               </div>
-              <div class="thumbs" id="thumbs" role="list"></div>
             </div>
 
             <div class="config-panel">
@@ -91,7 +90,13 @@
                   <button type="button" class="chip is-active" data-finish="combo">Комбінований</button>
                   <button type="button" class="chip" data-finish="black">Чорний</button>
                 </div>
-                <div class="volume-row" id="volume-row" role="group" aria-label="Об'єм казана"></div>
+                <div class="volume-picker">
+                  <div class="volume-head">
+                    <p class="volume-label">Об'єм</p>
+                    <p class="volume-price" id="volume-price">3 530 грн</p>
+                  </div>
+                  <div class="volume-row" id="volume-row" role="group" aria-label="Об'єм казана"></div>
+                </div>
               </div>
 
               <div class="config-detail">

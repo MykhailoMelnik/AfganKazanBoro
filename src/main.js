@@ -3,7 +3,6 @@ import { products } from "./products.js";
 const state = {
   finish: "combo",
   volume: 15,
-  photo: 0,
 };
 
 const money = (value) => `${value.toLocaleString("uk-UA")} грн`;
@@ -39,7 +38,6 @@ function specRows(product) {
 function renderCatalog() {
   const product = current();
   state.volume = product.volume;
-  if (state.photo >= product.photos.length) state.photo = 0;
 
   document.querySelectorAll("[data-finish]").forEach((btn) => {
     btn.classList.toggle("is-active", btn.dataset.finish === state.finish);
@@ -50,26 +48,19 @@ function renderCatalog() {
   row.innerHTML = volumes
     .map(
       (item) =>
-        `<button type="button" class="volume-btn${item.volume === product.volume ? " is-active" : ""}" data-volume="${item.volume}">${item.volume} л</button>`
+        `<button type="button" class="volume-btn${item.volume === product.volume ? " is-active" : ""}" data-volume="${item.volume}" aria-pressed="${item.volume === product.volume}"><strong>${item.volume}</strong><span>л</span></button>`
     )
     .join("");
 
-  const photo = product.photos[state.photo];
   const img = document.getElementById("main-photo");
-  img.src = photo;
+  img.src = product.photos[0];
   img.alt = product.name;
   document.getElementById("photo-badge").textContent = `${product.volume} л`;
-
-  document.getElementById("thumbs").innerHTML = product.photos
-    .map(
-      (src, index) =>
-        `<button type="button" class="thumb${index === state.photo ? " is-active" : ""}" data-photo="${index}" aria-label="Фото ${index + 1}"><img src="${src}" alt="" /></button>`
-    )
-    .join("");
 
   document.getElementById("sku-label").textContent = product.sku;
   document.getElementById("product-name").textContent = product.name;
   document.getElementById("product-price").textContent = money(product.price);
+  document.getElementById("volume-price").textContent = money(product.price);
   document.getElementById("product-blurb").textContent = product.blurb;
   document.getElementById("specs").innerHTML = specRows(product)
     .map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`)
@@ -141,18 +132,11 @@ function bind() {
       state.finish = finish.dataset.finish;
       const still = products.find((item) => item.finish === state.finish && item.volume === state.volume);
       if (!still) state.volume = state.finish === "black" ? 10 : 15;
-      state.photo = 0;
       renderCatalog();
     }
     const volume = event.target.closest("[data-volume]");
     if (volume) {
       state.volume = Number(volume.dataset.volume);
-      state.photo = 0;
-      renderCatalog();
-    }
-    const photo = event.target.closest("[data-photo]");
-    if (photo) {
-      state.photo = Number(photo.dataset.photo);
       renderCatalog();
     }
     const mode = event.target.closest("[data-mode]");
@@ -175,7 +159,7 @@ function scrollToCatalog() {
   const catalog = document.getElementById("catalog");
   const head = catalog.querySelector(".section-head");
   const title = document.getElementById("catalog-title");
-  const volume = document.getElementById("volume-row");
+  const volume = document.querySelector(".volume-picker");
   const header = document.querySelector(".site-header");
   catalog.classList.add("is-in");
   catalog.style.transition = "none";

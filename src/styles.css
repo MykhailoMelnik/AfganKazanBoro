@@ -149,7 +149,7 @@ h1, h2, h3, .price, .brand-mark {
   font-size: 0.86rem;
 }
 
-.menu-btn, .chip, .mode, .btn, .volume-btn, .thumb {
+.menu-btn, .chip, .mode, .btn, .volume-btn {
   border: 0;
   cursor: pointer;
 }
@@ -323,26 +323,6 @@ h2 {
   font-family: Unbounded, sans-serif;
 }
 
-.thumbs {
-  display: flex;
-  gap: 10px;
-  margin-top: 12px;
-}
-
-.thumb {
-  width: 72px;
-  height: 72px;
-  padding: 0;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  background: #2a211b;
-}
-
-.thumb.is-active { outline: 2px solid var(--ember); }
-
-.thumb img { width: 100%; height: 100%; object-fit: cover; }
-
 .config-panel, .why-grid article, .mode-panel {
   background: var(--panel);
   border: 1px solid var(--line);
@@ -353,15 +333,53 @@ h2 {
 
 .config-detail { margin-top: 4px; }
 
-.finish-switch, .volume-row, .modes {
+.finish-switch, .modes {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.volume-row { margin-top: 12px; }
+.volume-picker {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 22px;
+  background:
+    linear-gradient(180deg, rgba(240, 177, 90, 0.08), rgba(0, 0, 0, 0.16));
+  border: 1px solid rgba(240, 177, 90, 0.22);
+}
 
-.chip, .volume-btn, .mode {
+.volume-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.volume-label {
+  margin: 0;
+  color: var(--soft);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.volume-price {
+  margin: 0;
+  color: var(--ember);
+  font-family: Unbounded, Manrope, sans-serif;
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+
+.volume-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.chip, .mode {
   min-height: 42px;
   padding: 0 14px;
   border-radius: 999px;
@@ -370,11 +388,45 @@ h2 {
   border: 1px solid var(--line);
 }
 
-.chip.is-active, .volume-btn.is-active, .mode.is-active {
+.volume-btn {
+  min-height: 58px;
+  padding: 8px 4px;
+  border-radius: 16px;
+  background: rgba(18, 14, 11, 0.45);
+  color: var(--cream);
+  border: 1px solid var(--line);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1px;
+}
+
+.volume-btn strong {
+  font-family: Unbounded, Manrope, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.volume-btn span {
+  color: var(--soft);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+.chip.is-active, .mode.is-active {
   background: var(--cream);
   color: #1b120c;
   border-color: transparent;
 }
+
+.volume-btn.is-active {
+  background: linear-gradient(180deg, #f0b15a, #c4783a);
+  color: #1b120c;
+  border-color: transparent;
+  box-shadow: 0 10px 22px rgba(196, 120, 58, 0.28);
+}
+
+.volume-btn.is-active span { color: rgba(27, 18, 12, 0.72); }
 
 .price-line {
   display: flex;
@@ -626,6 +678,7 @@ h2 {
   .config-panel,
   .specs,
   .volume-row,
+  .volume-picker,
   .steps li,
   .btn {
     scroll-margin-bottom: var(--sticky-clearance);
@@ -651,11 +704,14 @@ h2 {
   }
   .config-pick,
   .config-detail {
-    padding: 18px;
+    padding: 16px;
     background: var(--panel);
     border: 1px solid var(--line);
     border-radius: var(--radius);
   }
+  .volume-btn { min-height: 54px; }
+  .volume-btn strong { font-size: 0.98rem; }
+  .volume-price { font-size: 1.05rem; }
   .config-pick { order: 1; }
   .config-visual { order: 2; }
   .config-detail { order: 3; margin-top: 0; }
