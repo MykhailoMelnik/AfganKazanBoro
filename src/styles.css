@@ -609,7 +609,14 @@ h2 {
   }
   .hero-shade {
     background:
-      linear-gradient(180deg, rgba(12, 9, 7, 0.18) 0%, rgba(12, 9, 7, 0.12) 22%, rgba(12, 9, 7, 0.88) 34%, rgba(12, 9, 7, 0.94) 100%);
+      linear-gradient(
+        180deg,
+        rgba(12, 9, 7, 0.02) 0,
+        rgba(12, 9, 7, 0.06) calc(100vw * 432 / 944 * 0.7),
+        rgba(12, 9, 7, 0.28) calc(100vw * 432 / 944),
+        rgba(12, 9, 7, 0.86) calc(100vw * 432 / 944 + 28px),
+        rgba(12, 9, 7, 0.94) 100%
+      );
   }
 }
 
