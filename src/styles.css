@@ -440,14 +440,7 @@ h2 {
 .steps strong { display: block; margin-bottom: 4px; }
 .steps span { color: var(--muted); }
 
-.order { padding-top: 28px; padding-bottom: 28px; }
-
-.order-contacts {
-  margin: 0 0 16px;
-  color: var(--muted);
-}
-
-.order-contacts a { color: var(--cream); }
+.order { padding-top: 20px; padding-bottom: 24px; }
 
 .order-card {
   display: grid;
@@ -578,7 +571,7 @@ h2 {
   .config-panel,
   .specs,
   .volume-row,
-  .order-contacts,
+  .order-card,
   .steps li,
   .btn {
     scroll-margin-bottom: var(--sticky-clearance);
