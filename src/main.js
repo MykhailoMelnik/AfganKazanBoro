@@ -24,46 +24,6 @@ const modes = {
   steam: "Пароварка: магазин зазначає цей режим із решіткою на дні. Окрему решітку в картках цих казанів не вказано — уточніть комплектацію під час замовлення.",
 };
 
-const commonExtras = [
-  ["Лопатка узбецька з дерев'яною ручкою, 47 см", "300 грн"],
-  ["Ополоник узбецький з дерев'яною ручкою, 47 см", "300 грн"],
-  ["Шумівка узбецька з дерев'яною ручкою, 47 см", "300 грн"],
-  ["Шумівка плоска узбецька, 47 см", "300 грн"],
-  ["Клапан RASHKO BABA, оригінал", "300 грн"],
-];
-
-function extrasFor(product) {
-  const list = [...commonExtras];
-  const stand = {
-    5: ["Підставка під афганський казан, 225 мм", "650 грн"],
-    8: ["Підставка під афганський казан, 225 мм", "650 грн"],
-    10: ["Підставка під афганський казан, 270 мм", "700 грн"],
-    12: ["Підставка під афганський казан, 270 мм", "700 грн"],
-    15: ["Підставка під афганський казан, 270 мм", "700 грн"],
-    20: ["Підставка під афганський казан, 270 мм", "700 грн"],
-    30: ["Підставка під афганський казан, 270 мм", "700 грн"],
-    50: ["Підставка під афганський казан, 325 мм", "750 грн"],
-    80: ["Підставка під афганський казан, 325 мм", "750 грн"],
-  };
-  if (stand[product.volume]) list.unshift(stand[product.volume]);
-
-  if (product.volume === 5) list.push(["Силіконовий ущільнювач 5 л", "250 грн"]);
-  if (product.volume === 8) list.push(["Силіконовий ущільнювач 8 л", "250 грн"]);
-  if ([10, 12, 15, 20].includes(product.volume)) {
-    list.push(["Силіконовий ущільнювач 10, 12, 15, 20, 30 л", "250 грн"]);
-  }
-  if (product.volume === 30 && product.finish === "black") {
-    list.push(["Силіконовий ущільнювач 10, 12, 15, 20, 30 л", "250 грн"]);
-  }
-  if (product.volume === 30 && product.finish === "combo") {
-    list.push(["Силіконовий ущільнювач 30 і 50 л комбінований, 50 л чорний", "300 грн"]);
-  }
-  if (product.volume === 50) {
-    list.push(["Силіконовий ущільнювач 30 і 50 л комбінований, 50 л чорний", "300 грн"]);
-  }
-  return list;
-}
-
 function specRows(product) {
   const rows = [
     ["Для кого", `${product.people}, ${product.portions}`],
@@ -123,55 +83,6 @@ function renderCatalog() {
 
   document.getElementById("sticky-name").textContent = `${product.volume} л · ${product.finish === "combo" ? "комбінований" : "чорний"}`;
   document.getElementById("sticky-price").textContent = money(product.price);
-  document.getElementById("order-pick").textContent = `Обрано: ${product.name}, ${money(product.price)}, код ${product.sku}.`;
-
-  const mail = document.getElementById("mail-order");
-  const subject = encodeURIComponent(`Замовлення: ${product.name}`);
-  const body = encodeURIComponent(
-    `Добрий день! Хочу замовити ${product.name}, код ${product.sku}, ціна ${money(product.price)}.`
-  );
-  mail.href = `mailto:Picnicshop2019@gmail.com?subject=${subject}&body=${body}`;
-
-  renderExtras(product);
-}
-
-function renderExtras(product) {
-  document.getElementById("extras-list").innerHTML = extrasFor(product)
-    .map(([name, price]) => `<article class="extra"><span>${name}</span><strong>${price}</strong></article>`)
-    .join("");
-}
-
-function renderFaq() {
-  const items = [
-    [
-      "Чому фактичний об'єм менший за цифру в назві?",
-      "Під час готування під тиском має лишатися місце для парової подушки, тому корисний об'єм менший. Наприклад, у комбінованого 15 л фактичний об'єм — 10 л.",
-    ],
-    [
-      "На чому можна готувати?",
-      "Казани підходять для багаття, мангала, печі під казан, газової та електричної плити. На індукції потрібен феромагнітний адаптер, бо корпус алюмінієвий.",
-    ],
-    [
-      "Чи можна готувати без тиску?",
-      "Так. Казан працює як скороварка, як класичний казан або жаровня без кришки, а також як пароварка з решіткою на дні.",
-    ],
-    [
-      "Коли можна відкривати кришку?",
-      "Не відкручуйте гвинт одразу після вогню. Зачекайте 5–10 хвилин, обережно підніміть клапани і відкривайте лише після повного виходу пари.",
-    ],
-    [
-      "Чи можна мити в посудомийці?",
-      "Ні. Виробник радить мити вручну теплою водою з м'яким засобом без абразивів.",
-    ],
-  ];
-  document.getElementById("faq-list").innerHTML = items
-    .map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`)
-    .join("");
-}
-
-function orderText() {
-  const product = current();
-  return `Замовлення: ${product.name}, код ${product.sku}, ${money(product.price)}. Телефон магазину: +38 (098) 100 06 73.`;
 }
 
 function bind() {
@@ -233,16 +144,6 @@ function bind() {
         btn.setAttribute("aria-selected", String(on));
       });
       document.getElementById("mode-panel").innerHTML = `<p>${modes[mode.dataset.mode]}</p>`;
-    }
-  });
-
-  document.getElementById("copy-order").addEventListener("click", async () => {
-    const status = document.getElementById("copy-status");
-    try {
-      await navigator.clipboard.writeText(orderText());
-      status.textContent = "Заявку скопійовано. Надішліть її магазину або продиктуйте телефоном.";
-    } catch {
-      status.textContent = orderText();
     }
   });
 }
@@ -354,7 +255,6 @@ function setupMotion() {
   nodes.forEach((node) => observer.observe(node));
 }
 
-renderFaq();
 document.getElementById("mode-panel").innerHTML = `<p>${modes.pressure}</p>`;
 bind();
 renderCatalog();
