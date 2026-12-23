@@ -231,10 +231,17 @@ function bindOrderForm() {
     const name = String(data.get("name") || "").trim();
     const phone = String(data.get("phone") || "").trim();
     if (!name || !phone) return;
+    const product = current();
+    const kazan = `${product.name}, ${money(product.price)}`;
     form.reset();
     form.classList.add("is-sent");
     result.hidden = false;
     result.textContent = "Дякуємо за замовлення. Наш менеджер зв’яжеться з вами.";
+    fetch("/api/order", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, phone, kazan }),
+    }).catch(() => {});
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !document.getElementById("order-modal").hidden) {
