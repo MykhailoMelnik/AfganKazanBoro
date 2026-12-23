@@ -57,9 +57,7 @@ function renderCatalog() {
   img.alt = product.name;
   document.getElementById("photo-badge").textContent = `${product.volume} л`;
 
-  document.getElementById("sku-label").textContent = product.sku;
   document.getElementById("product-name").textContent = product.name;
-  document.getElementById("product-price").textContent = money(product.price);
   document.getElementById("volume-price").textContent = money(product.price);
   document.getElementById("product-blurb").textContent = product.blurb;
   document.getElementById("specs").innerHTML = specRows(product)

@@ -84,7 +84,7 @@ button, input { font: inherit; }
 }
 
 .brand strong,
-h1, h2, h3, .price, .brand-mark {
+h1, h2, h3, .brand-mark {
   font-family: Unbounded, Manrope, sans-serif;
 }
 
@@ -434,17 +434,12 @@ h2 {
   box-shadow: 0 10px 22px rgba(196, 120, 58, 0.28);
 }
 
-.price-line {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  align-items: end;
-  margin-top: 0;
+#product-name {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.3;
 }
 
-.sku { margin: 0; color: var(--soft); font-size: 0.82rem; letter-spacing: 0.08em; }
-.price-line h3 { margin: 4px 0 0; font-size: 1.05rem; line-height: 1.3; }
-.price { margin: 0; font-size: 1.4rem; color: var(--ember); white-space: nowrap; }
 .stock { color: #e7c48a; }
 
 .specs {
@@ -681,8 +676,6 @@ h2 {
   .section,
   .hero,
   .blurb,
-  .price-line,
-  .price,
   .config-actions,
   .config-panel,
   .specs,
@@ -702,6 +695,8 @@ h2 {
   .brand small { display: none; }
   .brand strong { font-size: 0.78rem; }
   .section { padding: 32px 0; }
+  #catalog { padding-top: 16px; }
+  #catalog-title { font-size: 1.35rem; }
   .hero { min-height: auto; }
   .hero-grid { padding: 18px 0 18px; }
   .hero-copy .eyebrow { margin-top: 8px; }
@@ -724,12 +719,10 @@ h2 {
   .config-pick { order: 1; }
   .config-visual { order: 2; }
   .config-detail { order: 3; margin-top: 0; }
-  .config-detail .price-line { margin-top: 0; }
   .hero-shade {
     background:
       linear-gradient(180deg, rgba(12, 9, 7, 0.62) 0%, rgba(12, 9, 7, 0.72) 46%, rgba(12, 9, 7, 0.88) 100%);
   }
-  .price-line { flex-direction: column; align-items: start; }
   .specs { grid-template-columns: 1fr 1fr; }
   h1 { max-width: none; }
 }
