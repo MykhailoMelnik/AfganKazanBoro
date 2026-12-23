@@ -12,11 +12,6 @@ const current = () =>
   products.find((item) => item.finish === state.finish && item.volume === state.volume) ||
   products.find((item) => item.finish === state.finish);
 
-const finishNote = {
-  combo: "Темне покриття верху й низу, полірований світлий пояс, притискна дуга і клапани на кришці.",
-  black: "Суцільне термостійке чорне покриття: менше видно кіптяву багаття, простіше очистити після вогню.",
-};
-
 const modes = {
   pressure: "Скороварка: кришка герметично затиснута, робочий тиск 1,5 атм і температура до 120 °C. Так швидше розм'якшується м'ясо на кістці.",
   kazan: "Класичний казан: готування без тиску, коли потрібен звичний режим для плову, супу чи тушкування.",
@@ -49,7 +44,6 @@ function renderCatalog() {
   document.querySelectorAll("[data-finish]").forEach((btn) => {
     btn.classList.toggle("is-active", btn.dataset.finish === state.finish);
   });
-  document.getElementById("finish-note").textContent = finishNote[state.finish];
 
   const volumes = products.filter((item) => item.finish === state.finish);
   const row = document.getElementById("volume-row");
@@ -86,6 +80,21 @@ function renderCatalog() {
 }
 
 function bind() {
+  document.querySelector(".brand").addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    event.preventDefault();
+    const root = document.documentElement;
+    const previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    root.scrollTop = 0;
+    document.body.scrollTop = 0;
+    root.style.scrollBehavior = previous;
+    if (location.hash) history.pushState(null, "", `${location.pathname}${location.search}`);
+  });
+
   document.querySelector(".menu-btn").addEventListener("click", (event) => {
     const nav = document.getElementById("mobile-nav");
     const open = nav.hasAttribute("hidden");
