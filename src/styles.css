@@ -673,6 +673,7 @@ h2 {
 @media (max-width: 759px) {
   :root { --sticky-clearance: calc(118px + env(safe-area-inset-bottom, 0px)); }
   body { padding-bottom: var(--sticky-clearance); }
+  .site-footer { display: none; }
   .section,
   .hero,
   .blurb,
