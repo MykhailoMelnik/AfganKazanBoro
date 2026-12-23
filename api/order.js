@@ -7,7 +7,7 @@ const TARGETS = [
   {
     tokenEnv: "TELEGRAM_WORK_BOT_TOKEN",
     chatEnv: "TELEGRAM_WORK_CHAT_ID",
-    fallbackChatId: "1585862475",
+    fallbackChatId: "1059250772",
   },
 ];
 
