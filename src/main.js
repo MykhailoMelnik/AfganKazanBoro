@@ -48,7 +48,7 @@ function renderCatalog() {
   row.innerHTML = volumes
     .map(
       (item) =>
-        `<button type="button" class="volume-btn${item.volume === product.volume ? " is-active" : ""}" data-volume="${item.volume}" aria-pressed="${item.volume === product.volume}"><strong>${item.volume}</strong><span>л</span></button>`
+        `<button type="button" class="volume-btn${item.volume === product.volume ? " is-active" : ""}" data-volume="${item.volume}" aria-pressed="${item.volume === product.volume}"><strong>${item.volume}</strong> л</button>`
     )
     .join("");
 

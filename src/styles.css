@@ -333,7 +333,20 @@ h2 {
 
 .config-detail { margin-top: 4px; }
 
-.finish-switch, .modes {
+.finish-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.finish-switch .chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.modes {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -389,28 +402,23 @@ h2 {
 }
 
 .volume-btn {
-  min-height: 58px;
+  min-height: 52px;
   padding: 8px 4px;
   border-radius: 16px;
   background: rgba(18, 14, 11, 0.45);
   color: var(--cream);
   border: 1px solid var(--line);
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 1px;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  font-weight: 700;
 }
 
 .volume-btn strong {
   font-family: Unbounded, Manrope, sans-serif;
   font-size: 1.05rem;
   line-height: 1;
-}
-
-.volume-btn span {
-  color: var(--soft);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
 }
 
 .chip.is-active, .mode.is-active {
@@ -425,8 +433,6 @@ h2 {
   border-color: transparent;
   box-shadow: 0 10px 22px rgba(196, 120, 58, 0.28);
 }
-
-.volume-btn.is-active span { color: rgba(27, 18, 12, 0.72); }
 
 .price-line {
   display: flex;
@@ -563,7 +569,10 @@ h2 {
   color: var(--cream);
 }
 
-.order-card .btn { width: 100%; }
+.order-card .btn {
+  width: 100%;
+  margin-top: calc(0.92rem * 1.55 + 6px);
+}
 
 .order-result {
   margin: 0;
@@ -709,7 +718,7 @@ h2 {
     border: 1px solid var(--line);
     border-radius: var(--radius);
   }
-  .volume-btn { min-height: 54px; }
+  .volume-btn { min-height: 48px; }
   .volume-btn strong { font-size: 0.98rem; }
   .volume-price { font-size: 1.05rem; }
   .config-pick { order: 1; }
