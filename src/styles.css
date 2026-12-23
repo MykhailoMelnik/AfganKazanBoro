@@ -569,6 +569,11 @@ h2 {
   margin-top: calc(0.92rem * 1.55 + 6px);
 }
 
+.order-card.is-sent label,
+.order-card.is-sent .btn {
+  display: none;
+}
+
 .order-result {
   margin: 0;
   color: var(--cream);

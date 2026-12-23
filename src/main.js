@@ -197,9 +197,19 @@ function scrollToCatalog() {
 
 let orderOpener = null;
 
+function resetOrderForm() {
+  const form = document.getElementById("order-form");
+  const result = document.getElementById("order-result");
+  form.reset();
+  form.classList.remove("is-sent");
+  result.hidden = true;
+  result.textContent = "";
+}
+
 function openOrderModal() {
   const modal = document.getElementById("order-modal");
   orderOpener = document.activeElement;
+  resetOrderForm();
   modal.hidden = false;
   document.body.classList.add("modal-open");
   document.querySelector('#order-form [name="name"]').focus();
@@ -220,8 +230,11 @@ function bindOrderForm() {
     const data = new FormData(form);
     const name = String(data.get("name") || "").trim();
     const phone = String(data.get("phone") || "").trim();
+    if (!name || !phone) return;
+    form.reset();
+    form.classList.add("is-sent");
     result.hidden = false;
-    result.textContent = `${name}, ${phone}`;
+    result.textContent = "Дякуємо за замовлення. Наш менеджер зв’яжеться з вами.";
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !document.getElementById("order-modal").hidden) {
