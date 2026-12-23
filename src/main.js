@@ -232,7 +232,6 @@ function bindOrderForm() {
     const phone = String(data.get("phone") || "").trim();
     if (!name || !phone) return;
     const product = current();
-    const kazan = `${product.name}, ${money(product.price)}`;
     form.reset();
     form.classList.add("is-sent");
     result.hidden = false;
@@ -240,7 +239,13 @@ function bindOrderForm() {
     fetch("/api/order", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, phone, kazan }),
+      body: JSON.stringify({
+        name,
+        phone,
+        kazan: product.name,
+        volume: product.volume,
+        price: money(product.price),
+      }),
     }).catch(() => {});
   });
   document.addEventListener("keydown", (event) => {

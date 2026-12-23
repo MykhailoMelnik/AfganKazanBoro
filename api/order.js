@@ -44,13 +44,22 @@ export default async function handler(req, res) {
   const name = clean(body.name, 80);
   const phone = clean(body.phone, 40);
   const kazan = clean(body.kazan, 180);
+  const volume = clean(body.volume, 12);
+  const price = clean(body.price, 40);
 
   if (!name || !phone) {
     res.status(400).json({ ok: false });
     return;
   }
 
-  const text = ["Нове замовлення", `Ім'я: ${name}`, `Телефон: ${phone}`, kazan ? `Казан: ${kazan}` : ""]
+  const text = [
+    "Нове замовлення",
+    `Ім'я: ${name}`,
+    `Телефон: ${phone}`,
+    kazan ? `Казан: ${kazan}` : "",
+    volume ? `Об'єм: ${volume} л` : "",
+    price ? `Ціна: ${price}` : "",
+  ]
     .filter(Boolean)
     .join("\n");
 
