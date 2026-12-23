@@ -254,10 +254,11 @@ function setupHeroVideo() {
   const phone = window.matchMedia("(max-width: 759px)");
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const sync = () => {
-    const allow = phone.matches && !motion.matches;
+    const allow = !motion.matches;
     if (allow) {
-      if (video.getAttribute("src") !== "/video/hero-mobile.mp4") {
-        video.src = "/video/hero-mobile.mp4";
+      const src = phone.matches ? "/video/hero-mobile.mp4" : "/video/hero-desktop.mp4";
+      if (video.getAttribute("src") !== src) {
+        video.src = src;
       }
       video.muted = true;
       video.defaultMuted = true;
