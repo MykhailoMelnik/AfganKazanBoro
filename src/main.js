@@ -108,11 +108,14 @@ function bind() {
   });
 
   document.addEventListener("click", (event) => {
-    const orderLink = event.target.closest('#order-selected, .sticky-cta a[href="#order"]');
+    const orderLink = event.target.closest('#order-selected, .sticky-cta a[href="#order"], a[href="#order"]');
     if (orderLink && !event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
       event.preventDefault();
-      scrollToPageBottom();
-      if (location.hash !== "#order") history.pushState(null, "", "#order");
+      openOrderModal();
+      return;
+    }
+    if (event.target.closest("[data-close-order]")) {
+      closeOrderModal();
       return;
     }
     const link = event.target.closest('a[href="#catalog"]');
@@ -210,21 +213,21 @@ function scrollToCatalog() {
   });
 }
 
-function pageBottom() {
-  return Math.max(
-    0,
-    Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) - window.innerHeight
-  );
+let orderOpener = null;
+
+function openOrderModal() {
+  const modal = document.getElementById("order-modal");
+  orderOpener = document.activeElement;
+  modal.hidden = false;
+  document.body.classList.add("modal-open");
+  document.querySelector('#order-form [name="name"]').focus();
 }
 
-function scrollToPageBottom() {
-  window.scrollTo({
-    top: pageBottom(),
-    behavior: reduced() ? "auto" : "smooth",
-  });
-  window.setTimeout(() => {
-    window.scrollTo({ top: pageBottom(), behavior: "auto" });
-  }, reduced() ? 0 : 750);
+function closeOrderModal() {
+  const modal = document.getElementById("order-modal");
+  modal.hidden = true;
+  document.body.classList.remove("modal-open");
+  if (orderOpener && typeof orderOpener.focus === "function") orderOpener.focus();
 }
 
 function bindOrderForm() {
@@ -238,18 +241,11 @@ function bindOrderForm() {
     result.hidden = false;
     result.textContent = `${name}, ${phone}`;
   });
-}
-
-function watchOrderBar() {
-  const order = document.getElementById("order");
-  const sticky = document.getElementById("sticky-cta");
-  const orderObserver = new IntersectionObserver(
-    ([entry]) => {
-      sticky.classList.toggle("is-hidden", entry.isIntersecting);
-    },
-    { threshold: 0.18 }
-  );
-  orderObserver.observe(order);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !document.getElementById("order-modal").hidden) {
+      closeOrderModal();
+    }
+  });
 }
 
 function setupHeroVideo() {
@@ -305,6 +301,5 @@ document.getElementById("mode-panel").innerHTML = `<p>${modes.pressure}</p>`;
 bind();
 bindOrderForm();
 renderCatalog();
-watchOrderBar();
 setupHeroVideo();
 setupMotion();

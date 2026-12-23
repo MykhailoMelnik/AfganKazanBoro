@@ -23,6 +23,8 @@ html {
   scroll-padding-bottom: var(--sticky-clearance);
 }
 
+body.modal-open { overflow: hidden; }
+
 body {
   margin: 0;
   font-family: Manrope, "Segoe UI", sans-serif;
@@ -440,16 +442,57 @@ h2 {
 .steps strong { display: block; margin-bottom: 4px; }
 .steps span { color: var(--muted); }
 
-.order { padding-top: 20px; padding-bottom: 24px; }
+.order-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.order-modal[hidden] { display: none; }
+
+.order-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 6, 4, 0.72);
+}
+
+.order-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(28rem, 100%);
+  padding: 22px 20px 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.order-dialog h2 {
+  margin: 0 36px 14px 0;
+  font-size: 1.35rem;
+}
+
+.order-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cream);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
 
 .order-card {
   display: grid;
   gap: 12px;
-  max-width: 28rem;
-  padding: 20px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
 }
 
 .order-card label {
@@ -571,7 +614,6 @@ h2 {
   .config-panel,
   .specs,
   .volume-row,
-  .order-card,
   .steps li,
   .btn {
     scroll-margin-bottom: var(--sticky-clearance);
