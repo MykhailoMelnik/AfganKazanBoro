@@ -590,8 +590,8 @@ h2 {
   .hero-media img { object-position: center 48%; }
   .hero-shade {
     background:
-      linear-gradient(90deg, rgba(12, 9, 7, 0.9) 0%, rgba(12, 9, 7, 0.72) 42%, rgba(12, 9, 7, 0.28) 68%, rgba(12, 9, 7, 0.22) 100%),
-      linear-gradient(180deg, rgba(12, 9, 7, 0.32), rgba(12, 9, 7, 0.58));
+      linear-gradient(90deg, rgba(12, 9, 7, 0.58) 0%, rgba(12, 9, 7, 0.32) 34%, rgba(12, 9, 7, 0.08) 62%, rgba(12, 9, 7, 0.04) 100%),
+      linear-gradient(180deg, rgba(12, 9, 7, 0.06) 0%, rgba(12, 9, 7, 0.14) 52%, rgba(12, 9, 7, 0.62) 100%);
   }
   .hero-copy { max-width: 36rem; }
   .hero-copy h1 { max-width: none; font-size: clamp(2.5rem, 4.2vw, 3.5rem); }
@@ -680,21 +680,21 @@ h2 {
     left: 0;
     width: 100%;
     height: auto;
-    aspect-ratio: 944 / 432;
+    aspect-ratio: 16 / 9;
     object-fit: contain;
     object-position: center;
   }
   .hero-grid {
-    padding-top: calc(100vw * 432 / 944 + 14px);
+    padding-top: calc(100vw * 9 / 16 + 14px);
   }
   .hero-shade {
     background:
       linear-gradient(
         180deg,
         rgba(12, 9, 7, 0.02) 0,
-        rgba(12, 9, 7, 0.06) calc(100vw * 432 / 944 * 0.7),
-        rgba(12, 9, 7, 0.28) calc(100vw * 432 / 944),
-        rgba(12, 9, 7, 0.86) calc(100vw * 432 / 944 + 28px),
+        rgba(12, 9, 7, 0.06) calc(100vw * 9 / 16 * 0.7),
+        rgba(12, 9, 7, 0.28) calc(100vw * 9 / 16),
+        rgba(12, 9, 7, 0.86) calc(100vw * 9 / 16 + 28px),
         rgba(12, 9, 7, 0.94) 100%
       );
   }
