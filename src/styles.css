@@ -636,11 +636,11 @@ h2 {
     object-position: center;
   }
   .hero-grid {
-    padding-top: calc(100vw * 432 / 944 * 0.38);
+    padding-top: calc(100vw * 432 / 944 + 14px);
   }
   .hero-shade {
     background:
-      linear-gradient(180deg, rgba(12, 9, 7, 0.08) 0%, rgba(12, 9, 7, 0.18) 24%, rgba(12, 9, 7, 0.78) 46%, rgba(12, 9, 7, 0.94) 62%, rgba(12, 9, 7, 0.96) 100%);
+      linear-gradient(180deg, rgba(12, 9, 7, 0.18) 0%, rgba(12, 9, 7, 0.12) 22%, rgba(12, 9, 7, 0.88) 34%, rgba(12, 9, 7, 0.94) 100%);
   }
 }
 
