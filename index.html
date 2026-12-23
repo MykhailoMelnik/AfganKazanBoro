@@ -191,6 +191,18 @@
             ·
             Кам'янець-Подільський
           </p>
+          <form class="order-card" id="order-form">
+            <label>
+              Ім'я
+              <input type="text" name="name" autocomplete="name" required />
+            </label>
+            <label>
+              Телефон
+              <input type="tel" name="phone" autocomplete="tel" required />
+            </label>
+            <button class="btn btn-primary" type="submit">Замовити</button>
+            <p class="order-result" id="order-result" hidden></p>
+          </form>
         </div>
       </section>
     </main>

@@ -443,11 +443,44 @@ h2 {
 .order { padding-top: 28px; padding-bottom: 28px; }
 
 .order-contacts {
-  margin: 0;
+  margin: 0 0 16px;
   color: var(--muted);
 }
 
 .order-contacts a { color: var(--cream); }
+
+.order-card {
+  display: grid;
+  gap: 12px;
+  max-width: 28rem;
+  padding: 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.order-card label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.order-card input {
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.18);
+  color: var(--cream);
+}
+
+.order-card .btn { width: 100%; }
+
+.order-result {
+  margin: 0;
+  color: var(--cream);
+}
 
 .site-footer {
   padding: 22px 0 28px;

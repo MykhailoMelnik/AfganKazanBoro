@@ -108,6 +108,13 @@ function bind() {
   });
 
   document.addEventListener("click", (event) => {
+    const orderLink = event.target.closest('#order-selected, .sticky-cta a[href="#order"]');
+    if (orderLink && !event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault();
+      scrollToPageBottom();
+      if (location.hash !== "#order") history.pushState(null, "", "#order");
+      return;
+    }
     const link = event.target.closest('a[href="#catalog"]');
     if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
       return;
@@ -203,6 +210,36 @@ function scrollToCatalog() {
   });
 }
 
+function pageBottom() {
+  return Math.max(
+    0,
+    Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) - window.innerHeight
+  );
+}
+
+function scrollToPageBottom() {
+  window.scrollTo({
+    top: pageBottom(),
+    behavior: reduced() ? "auto" : "smooth",
+  });
+  window.setTimeout(() => {
+    window.scrollTo({ top: pageBottom(), behavior: "auto" });
+  }, reduced() ? 0 : 750);
+}
+
+function bindOrderForm() {
+  const form = document.getElementById("order-form");
+  const result = document.getElementById("order-result");
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const name = String(data.get("name") || "").trim();
+    const phone = String(data.get("phone") || "").trim();
+    result.hidden = false;
+    result.textContent = `${name}, ${phone}`;
+  });
+}
+
 function watchOrderBar() {
   const order = document.getElementById("order");
   const sticky = document.getElementById("sticky-cta");
@@ -266,6 +303,7 @@ function setupMotion() {
 
 document.getElementById("mode-panel").innerHTML = `<p>${modes.pressure}</p>`;
 bind();
+bindOrderForm();
 renderCatalog();
 watchOrderBar();
 setupHeroVideo();
