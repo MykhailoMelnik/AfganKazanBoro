@@ -682,8 +682,24 @@ h2 {
     grid-row: 1;
     display: flex;
     flex-direction: column;
-    justify-content: center;
   }
+  .config-pick .volume-picker {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .config-pick .volume-row {
+    flex: 1;
+    grid-auto-rows: 1fr;
+    align-content: stretch;
+  }
+  .config-pick .volume-btn {
+    min-height: 0;
+    height: 100%;
+    align-items: center;
+  }
+  .config-pick .volume-btn strong { font-size: 1.35rem; }
   .config-detail {
     grid-column: 1 / -1;
     grid-row: 2;
