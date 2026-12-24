@@ -1,3 +1,5 @@
+import { products } from "../src/products.js";
+
 const TARGETS = [
   {
     tokenEnv: "TELEGRAM_PERSONAL_BOT_TOKEN",
@@ -48,12 +50,19 @@ async function sendSalesDrive(order) {
   const apiKey = process.env.SALESDRIVE_API_KEY;
   if (!apiKey) return;
 
-  const kazan = order.kazan || "Замовлення з сайту";
+  const catalogItem = products.find((item) => item.sku === order.sku)
+    || products.find((item) => item.name === order.kazan);
+  const kazan = catalogItem?.name || order.kazan || "Замовлення з сайту";
   const product = {
     name: kazan.startsWith("Казан:") ? kazan : `Казан: ${kazan}`,
     amount: 1,
   };
-  const priceValue = parsePrice(order.price);
+  const sku = catalogItem?.sku || order.sku;
+  if (sku) {
+    product.id = sku;
+    product.sku = sku;
+  }
+  const priceValue = parsePrice(order.price) ?? catalogItem?.price;
   if (priceValue !== undefined) product.costPerItem = priceValue;
 
   try {
@@ -91,19 +100,24 @@ export default async function handler(req, res) {
   const kazan = clean(body.kazan, 180);
   const volume = clean(body.volume, 12);
   const price = clean(body.price, 40);
+  const sku = clean(body.sku, 40);
 
   if (!name || !phone) {
     res.status(400).json({ ok: false });
     return;
   }
 
+  const priceAmount = parsePrice(price);
+  const priceText = priceAmount === undefined
+    ? price
+    : `${priceAmount.toLocaleString("uk-UA")} грн`;
   const text = [
     "Нове замовлення",
     `Ім'я: ${name}`,
     `Телефон: ${phone}`,
     kazan ? `Казан: ${kazan}` : "",
     volume ? `Об'єм: ${volume} л` : "",
-    price ? `Ціна: ${price}` : "",
+    priceText ? `Ціна: ${priceText}` : "",
   ]
     .filter(Boolean)
     .join("\n");
@@ -117,7 +131,7 @@ export default async function handler(req, res) {
         return sendTelegram(token, chatId, text);
       })
     );
-    await sendSalesDrive({ name, phone, kazan, volume, price });
+    await sendSalesDrive({ name, phone, kazan, volume, price, sku });
     res.status(200).json({ ok: true });
   } catch {
     res.status(502).json({ ok: false });

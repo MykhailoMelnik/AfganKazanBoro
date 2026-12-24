@@ -246,6 +246,16 @@ function resetOrderForm() {
 
 let orderCloseTimer = 0;
 
+function syncOrderViewport() {
+  const modal = document.getElementById("order-modal");
+  const viewport = window.visualViewport;
+  const height = viewport?.height || window.innerHeight;
+  const offset = viewport?.offsetTop || 0;
+  modal.style.setProperty("--vv-height", `${Math.round(height)}px`);
+  modal.style.setProperty("--vv-offset", `${Math.round(offset)}px`);
+  modal.classList.toggle("is-compact", height < 560);
+}
+
 function openOrderModal() {
   const modal = document.getElementById("order-modal");
   orderOpener = document.activeElement;
@@ -253,6 +263,7 @@ function openOrderModal() {
   window.clearTimeout(orderCloseTimer);
   modal.hidden = false;
   document.body.classList.add("modal-open");
+  syncOrderViewport();
   if (reduced()) {
     modal.classList.add("is-open");
   } else {
@@ -295,8 +306,9 @@ function bindOrderForm() {
         name,
         phone,
         kazan: product.name,
+        sku: product.sku,
         volume: product.volume,
-        price: money(product.price),
+        price: product.price,
       }),
     }).catch(() => {});
   });
@@ -305,6 +317,30 @@ function bindOrderForm() {
       closeOrderModal();
     }
   });
+  const keepOrderControlsVisible = () => {
+    const dialog = document.querySelector(".order-dialog");
+    const button = form.querySelector('button[type="submit"]');
+    const active = document.activeElement;
+    if (!dialog || !button) return;
+    const dialogBox = dialog.getBoundingClientRect();
+    [active, button].forEach((node) => {
+      if (!(node instanceof HTMLElement) || !dialog.contains(node)) return;
+      const box = node.getBoundingClientRect();
+      if (box.bottom > dialogBox.bottom - 8) dialog.scrollTop += box.bottom - dialogBox.bottom + 8;
+      if (box.top < dialogBox.top + 8) dialog.scrollTop -= dialogBox.top - box.top + 8;
+    });
+  };
+  form.addEventListener("focusin", () => {
+    window.setTimeout(keepOrderControlsVisible, 50);
+  });
+  const syncIfOpen = () => {
+    if (document.getElementById("order-modal").hidden) return;
+    syncOrderViewport();
+    keepOrderControlsVisible();
+  };
+  window.visualViewport?.addEventListener("resize", syncIfOpen);
+  window.visualViewport?.addEventListener("scroll", syncIfOpen);
+  window.addEventListener("resize", syncIfOpen);
 }
 
 function setupHeroVideo() {
