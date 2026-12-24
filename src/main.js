@@ -108,7 +108,7 @@ function renderCatalog() {
 }
 
 function renderOrderSelection(product = current()) {
-  document.getElementById("order-kazan").textContent = product.name;
+  document.getElementById("order-kazan").textContent = product.finish === "combo" ? "комбінований" : "чорний";
   document.getElementById("order-volume").textContent = `${product.volume} л`;
   document.getElementById("order-price").textContent = money(product.price);
 }
