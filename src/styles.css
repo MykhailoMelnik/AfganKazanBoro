@@ -112,8 +112,8 @@ h1, h2, h3, .brand-mark {
 }
 
 .brand-mark img {
-  width: 22px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   object-fit: contain;
 }
 
@@ -742,8 +742,8 @@ h2 {
   .config-actions {
     padding-bottom: 4px;
   }
-  .brand small { display: none; }
   .brand strong { font-size: 0.78rem; }
+  .brand small { font-size: 0.68rem; }
   .section { padding: 32px 0; }
   #catalog { padding-top: 16px; }
   #catalog-title { font-size: 1.35rem; }
