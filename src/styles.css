@@ -345,8 +345,8 @@ h2 {
 }
 
 .volume-picker {
-  margin-top: 12px;
-  padding: 12px;
+  margin-top: 10px;
+  padding: 10px 12px 12px;
   border-radius: 22px;
   background:
     linear-gradient(180deg, rgba(240, 177, 90, 0.08), rgba(0, 0, 0, 0.16));
@@ -354,34 +354,36 @@ h2 {
 }
 
 .volume-head {
+  position: relative;
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 10px;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 14px;
 }
 
 .volume-label {
-  margin: 0;
-  color: var(--soft);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
 }
 
 .volume-price {
   margin: 0;
   color: var(--ember);
   font-family: Unbounded, Manrope, sans-serif;
-  font-size: 1.15rem;
+  font-size: 1.7rem;
+  line-height: 1.1;
+  text-align: center;
   white-space: nowrap;
 }
 
 .volume-row {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
 }
 
 .chip, .mode {
@@ -394,9 +396,11 @@ h2 {
 }
 
 .volume-btn {
-  min-height: 40px;
-  padding: 4px 2px;
-  border-radius: 12px;
+  flex: 0 0 calc((100% - 32px) / 5);
+  width: calc((100% - 32px) / 5);
+  min-height: 44px;
+  padding: 0 4px;
+  border-radius: 999px;
   background: rgba(18, 14, 11, 0.45);
   color: var(--cream);
   border: 1px solid var(--line);
@@ -651,9 +655,9 @@ h2 {
   .hero-grid { padding: 24px 0 22px; align-items: end; }
   .hero-copy .eyebrow { margin-top: 10px; }
   .config {
-    grid-template-columns: 332px minmax(0, 1fr);
+    grid-template-columns: 375px minmax(0, 1fr);
     align-items: start;
-    gap: 20px;
+    gap: 18px;
   }
   .config-actions { justify-content: center; }
   .config-panel {
@@ -669,7 +673,17 @@ h2 {
     border: 1px solid var(--line);
     border-radius: var(--radius);
   }
-  .config-visual { grid-column: 1; grid-row: 1; }
+  .config-visual {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .config-visual .photo-stage img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    object-position: center;
+  }
   .config-pick {
     grid-column: 2;
     grid-row: 1;
@@ -679,18 +693,18 @@ h2 {
   .config-pick .volume-picker {
     display: flex;
     flex-direction: column;
+    padding: 8px 14px 28px;
   }
-  .config-pick .volume-row {
-    align-content: start;
-    justify-items: center;
-  }
+  .config-pick .volume-head { margin-bottom: 18px; }
+  .config-pick .volume-price { font-size: 2rem; }
+  .config-pick .volume-row { gap: 14px; }
   .config-pick .volume-btn {
-    width: min(100%, 72px);
-    height: 72px;
-    min-height: 72px;
-    aspect-ratio: 1 / 1;
+    flex-basis: calc((100% - 56px) / 5);
+    width: calc((100% - 56px) / 5);
+    min-height: 78px;
+    height: 78px;
   }
-  .config-pick .volume-btn strong { font-size: 1.05rem; }
+  .config-pick .volume-btn strong { font-size: 1.12rem; }
   .finish-switch .chip {
     min-height: 62px;
     font-size: 1.2rem;
@@ -757,9 +771,11 @@ h2 {
     border: 1px solid var(--line);
     border-radius: var(--radius);
   }
-  .volume-btn { min-height: 40px; }
+  .volume-btn { min-height: 44px; }
   .volume-btn strong { font-size: 0.86rem; }
-  .volume-price { font-size: 1.05rem; }
+  .volume-picker { margin-top: 8px; padding-top: 8px; }
+  .volume-head { margin-bottom: 16px; }
+  .volume-price { font-size: 1.45rem; }
   .finish-switch .chip {
     min-height: 52px;
     font-size: 1.02rem;
