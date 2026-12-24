@@ -48,22 +48,13 @@ async function sendSalesDrive(order) {
   const apiKey = process.env.SALESDRIVE_API_KEY;
   if (!apiKey) return;
 
+  const kazan = order.kazan || "Замовлення з сайту";
   const product = {
-    name: order.kazan || "Замовлення з сайту",
+    name: kazan.startsWith("Казан:") ? kazan : `Казан: ${kazan}`,
     amount: 1,
   };
   const priceValue = parsePrice(order.price);
   if (priceValue !== undefined) product.costPerItem = priceValue;
-  if (order.volume) product.description = `Об'єм: ${order.volume} л`;
-
-  const comment = [
-    order.kazan ? `Казан: ${order.kazan}` : "",
-    order.volume ? `Об'єм: ${order.volume} л` : "",
-    order.price ? `Ціна: ${order.price}` : "",
-    `Джерело: ${SALESDRIVE_SOURCE}`,
-  ]
-    .filter(Boolean)
-    .join("\n");
 
   try {
     const response = await fetch(SALESDRIVE_ORDERS_URL, {
@@ -76,8 +67,7 @@ async function sendSalesDrive(order) {
         getResultData: 1,
         fName: order.name,
         phone: order.phone,
-        utmSource: SALESDRIVE_SOURCE,
-        comment,
+        sajt: SALESDRIVE_SOURCE,
         products: [product],
       }),
       signal: AbortSignal.timeout(8000),
