@@ -103,7 +103,14 @@ function renderCatalog() {
 
   document.getElementById("sticky-name").textContent = `${product.volume} л · ${product.finish === "combo" ? "комбінований" : "чорний"}`;
   document.getElementById("sticky-price").textContent = money(product.price);
+  renderOrderSelection(product);
   catalogReady = true;
+}
+
+function renderOrderSelection(product = current()) {
+  document.getElementById("order-kazan").textContent = product.finish === "combo" ? "комбінований" : "чорний";
+  document.getElementById("order-volume").textContent = `${product.volume} л`;
+  document.getElementById("order-price").textContent = money(product.price);
 }
 
 function bind() {
@@ -260,6 +267,7 @@ function openOrderModal() {
   const modal = document.getElementById("order-modal");
   orderOpener = document.activeElement;
   resetOrderForm();
+  renderOrderSelection();
   window.clearTimeout(orderCloseTimer);
   modal.hidden = false;
   document.body.classList.add("modal-open");
