@@ -12,7 +12,7 @@ const TARGETS = [
 ];
 
 const SALESDRIVE_ORDERS_URL = "https://picnic-shop.salesdrive.me/api/orders";
-const SALESDRIVE_SITE = "afgan-kazan-boro.vercel.app";
+const SALESDRIVE_SOURCE = "afgan-kazan-boro.vercel.app";
 
 function clean(value, max) {
   return String(value || "")
@@ -60,7 +60,7 @@ async function sendSalesDrive(order) {
     order.kazan ? `Казан: ${order.kazan}` : "",
     order.volume ? `Об'єм: ${order.volume} л` : "",
     order.price ? `Ціна: ${order.price}` : "",
-    `Сайт: ${SALESDRIVE_SITE}`,
+    `Джерело: ${SALESDRIVE_SOURCE}`,
   ]
     .filter(Boolean)
     .join("\n");
@@ -76,7 +76,7 @@ async function sendSalesDrive(order) {
         getResultData: 1,
         fName: order.name,
         phone: order.phone,
-        sajt: SALESDRIVE_SITE,
+        utmSource: SALESDRIVE_SOURCE,
         comment,
         products: [product],
       }),
