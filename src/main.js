@@ -362,8 +362,105 @@ function setupPointerGlow() {
   sync();
 }
 
+function setupMagneticPull() {
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const blocks = [
+    document.querySelector("#catalog .wrap"),
+    document.querySelector("#why .wrap"),
+    document.querySelector("#use .wrap"),
+    document.querySelector(".site-footer"),
+  ].filter(Boolean);
+
+  const state = blocks.map((el) => ({ el, current: 0, target: 0 }));
+  let lastY = window.scrollY;
+  let goingDown = false;
+  let lastScrollAt = 0;
+  let frame = 0;
+  let running = false;
+
+  const clear = () => {
+    state.forEach((item) => {
+      item.current = 0;
+      item.target = 0;
+      item.el.classList.remove("magnet");
+      item.el.style.removeProperty("--magnet-y");
+    });
+  };
+
+  const maxPull = () => (window.matchMedia("(max-width: 759px)").matches ? 12 : 14);
+
+  const measure = () => {
+    const y = window.scrollY;
+    goingDown = y > lastY + 0.4 ? true : y < lastY - 0.4 ? false : goingDown;
+    lastY = y;
+    const vh = window.innerHeight;
+    const pull = maxPull();
+    const resting = performance.now() - lastScrollAt > 140;
+
+    state.forEach((item, index) => {
+      const rect = item.el.getBoundingClientRect();
+      const prev = index === 0
+        ? document.querySelector(".hero")
+        : state[index - 1].el;
+      const prevBottom = prev ? prev.getBoundingClientRect().bottom : 0;
+      let target = 0;
+
+      if (!resting && goingDown && rect.height > 0 && rect.bottom > 64 && rect.top < vh - 16) {
+        const start = vh - 28;
+        const settle = Math.max(88, Math.min(prevBottom + 16, 132));
+        if (rect.top > settle && rect.top < start) {
+          const t = (rect.top - settle) / Math.max(1, start - settle);
+          target = pull * Math.min(1, Math.max(0, t));
+        }
+      }
+
+      item.target = target;
+    });
+  };
+
+  const tick = () => {
+    if (!running) return;
+    measure();
+    let moving = false;
+    state.forEach((item) => {
+      item.current += (item.target - item.current) * 0.24;
+      if (Math.abs(item.current - item.target) < 0.08) item.current = item.target;
+      if (Math.abs(item.current) < 0.08 && item.target === 0) item.current = 0;
+      if (item.current !== item.target || item.current !== 0) moving = true;
+      item.el.style.setProperty("--magnet-y", `${item.current.toFixed(2)}px`);
+    });
+    const stillSettling = performance.now() - lastScrollAt < 220;
+    if (moving || stillSettling) frame = requestAnimationFrame(tick);
+    else running = false;
+  };
+
+  const start = () => {
+    if (motion.matches) {
+      running = false;
+      cancelAnimationFrame(frame);
+      clear();
+      return;
+    }
+    lastScrollAt = performance.now();
+    state.forEach((item) => item.el.classList.add("magnet"));
+    if (!running) {
+      running = true;
+      frame = requestAnimationFrame(tick);
+    }
+  };
+
+  window.addEventListener("scroll", start, { passive: true });
+  window.addEventListener("resize", () => {
+    if (motion.matches) start();
+  }, { passive: true });
+  motion.addEventListener("change", start);
+  if (motion.matches) clear();
+  else state.forEach((item) => item.el.classList.add("magnet"));
+}
+
 function setupMotion() {
   setupPointerGlow();
+  setupMagneticPull();
   if (reduced()) return;
   const embers = document.querySelector(".embers");
   for (let i = 0; i < 14; i += 1) {

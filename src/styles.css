@@ -456,7 +456,7 @@ h2 {
   line-height: 1.1;
   text-align: center;
   white-space: nowrap;
-  text-shadow: 0 0 18px rgba(240, 177, 90, 0.18);
+  text-shadow: 0 0 10px rgba(240, 177, 90, 0.14);
 }
 
 .volume-price.is-tick {
@@ -730,6 +730,10 @@ h2 {
   transform: none;
 }
 
+.magnet {
+  transform: translate3d(0, var(--magnet-y, 0px), 0);
+}
+
 .photo-stage,
 .config-pick,
 .config-detail,
@@ -798,10 +802,10 @@ h2 {
     opacity: 0;
     transition: opacity 0.22s ease;
     background: radial-gradient(
-      220px circle at var(--mx, 50%) var(--my, 40%),
-      rgba(240, 177, 90, 0.16),
-      rgba(208, 137, 76, 0.05) 34%,
-      transparent 62%
+      132px circle at var(--mx, 50%) var(--my, 40%),
+      rgba(240, 177, 90, 0.14),
+      rgba(208, 137, 76, 0.04) 36%,
+      transparent 58%
     );
   }
 
@@ -816,10 +820,10 @@ h2 {
     transition: opacity 0.22s ease;
     padding: 1px;
     background: radial-gradient(
-      180px circle at var(--mx, 50%) var(--my, 40%),
-      rgba(247, 236, 220, 0.55),
-      rgba(240, 177, 90, 0.28) 28%,
-      transparent 58%
+      108px circle at var(--mx, 50%) var(--my, 40%),
+      rgba(247, 236, 220, 0.48),
+      rgba(240, 177, 90, 0.22) 30%,
+      transparent 54%
     );
     -webkit-mask:
       linear-gradient(#000 0 0) content-box,
@@ -1055,6 +1059,7 @@ h2 {
   .site-header::after { animation: none; background-position: 50% 0; opacity: 0.55; }
   .hero-media video { display: none; }
   .reveal, .hero-media img, .hero-media picture { transform: none; opacity: 1; }
+  .magnet { transform: none !important; }
   .order-modal,
   .order-dialog { opacity: 1; transform: none; }
   * { animation: none !important; transition: none !important; }
