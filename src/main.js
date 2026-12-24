@@ -35,6 +35,31 @@ function specRows(product) {
   return rows;
 }
 
+let catalogReady = false;
+
+function replayClass(node, className) {
+  if (!node || reduced()) return;
+  node.classList.remove(className);
+  void node.offsetWidth;
+  node.classList.add(className);
+}
+
+function swapPhoto(img, src, alt) {
+  img.alt = alt;
+  if (img.getAttribute("src") === src) return;
+  if (!catalogReady || reduced()) {
+    img.src = src;
+    return;
+  }
+  img.classList.add("is-swap");
+  const show = () => {
+    window.setTimeout(() => img.classList.remove("is-swap"), 90);
+  };
+  img.addEventListener("load", show, { once: true });
+  img.src = src;
+  if (img.complete) show();
+}
+
 function renderCatalog() {
   const product = current();
   state.volume = product.volume;
@@ -53,12 +78,24 @@ function renderCatalog() {
     .join("");
 
   const img = document.getElementById("main-photo");
-  img.src = product.photos[0];
-  img.alt = product.name;
-  document.getElementById("photo-badge").textContent = `${product.volume} л`;
+  swapPhoto(img, product.photos[0], product.name);
+
+  const badge = document.getElementById("photo-badge");
+  const badgeText = `${product.volume} л`;
+  if (badge.textContent !== badgeText) {
+    badge.textContent = badgeText;
+    if (catalogReady) replayClass(badge, "is-tick");
+  }
 
   document.getElementById("product-name").textContent = product.name;
-  document.getElementById("volume-price").textContent = money(product.price);
+
+  const price = document.getElementById("volume-price");
+  const priceText = money(product.price);
+  if (price.textContent !== priceText) {
+    price.textContent = priceText;
+    if (catalogReady) replayClass(price, "is-tick");
+  }
+
   document.getElementById("product-blurb").textContent = product.blurb;
   document.getElementById("specs").innerHTML = specRows(product)
     .map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`)
@@ -66,6 +103,7 @@ function renderCatalog() {
 
   document.getElementById("sticky-name").textContent = `${product.volume} л · ${product.finish === "combo" ? "комбінований" : "чорний"}`;
   document.getElementById("sticky-price").textContent = money(product.price);
+  catalogReady = true;
 }
 
 function bind() {
@@ -206,20 +244,34 @@ function resetOrderForm() {
   result.textContent = "";
 }
 
+let orderCloseTimer = 0;
+
 function openOrderModal() {
   const modal = document.getElementById("order-modal");
   orderOpener = document.activeElement;
   resetOrderForm();
+  window.clearTimeout(orderCloseTimer);
   modal.hidden = false;
   document.body.classList.add("modal-open");
+  if (reduced()) {
+    modal.classList.add("is-open");
+  } else {
+    requestAnimationFrame(() => modal.classList.add("is-open"));
+  }
   document.querySelector('#order-form [name="name"]').focus();
 }
 
 function closeOrderModal() {
   const modal = document.getElementById("order-modal");
-  modal.hidden = true;
-  document.body.classList.remove("modal-open");
-  if (orderOpener && typeof orderOpener.focus === "function") orderOpener.focus();
+  modal.classList.remove("is-open");
+  const finish = () => {
+    modal.hidden = true;
+    document.body.classList.remove("modal-open");
+    if (orderOpener && typeof orderOpener.focus === "function") orderOpener.focus();
+  };
+  window.clearTimeout(orderCloseTimer);
+  if (reduced()) finish();
+  else orderCloseTimer = window.setTimeout(finish, 220);
 }
 
 function bindOrderForm() {
@@ -282,7 +334,36 @@ function setupHeroVideo() {
   sync();
 }
 
+function setupPointerGlow() {
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const cards = document.querySelectorAll(
+    ".photo-stage, .config-pick, .config-detail, .why-grid article, .mode-panel, .steps li, .order-dialog, .sticky-cta"
+  );
+
+  const onMove = (event) => {
+    const card = event.currentTarget;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+    card.style.setProperty("--my", `${event.clientY - rect.top}px`);
+  };
+
+  const sync = () => {
+    const enable = fine.matches && !motion.matches;
+    cards.forEach((card) => {
+      card.classList.toggle("glow-card", enable);
+      card.removeEventListener("pointermove", onMove);
+      if (enable) card.addEventListener("pointermove", onMove, { passive: true });
+    });
+  };
+
+  fine.addEventListener("change", sync);
+  motion.addEventListener("change", sync);
+  sync();
+}
+
 function setupMotion() {
+  setupPointerGlow();
   if (reduced()) return;
   const embers = document.querySelector(".embers");
   for (let i = 0; i < 14; i += 1) {
