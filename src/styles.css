@@ -736,6 +736,12 @@ h2 {
   font-size: 1.15rem;
 }
 
+.order-modal.is-compact .order-selection {
+  gap: 4px;
+  margin-bottom: 8px;
+  padding: 8px 10px;
+}
+
 .order-modal.is-compact .order-card {
   gap: 8px;
 }
