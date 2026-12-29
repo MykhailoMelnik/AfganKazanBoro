@@ -1,5 +1,5 @@
 import { products } from "./products.js";
-import { setupGoogleAds, trackPurchaseConversion } from "./google-ads.js";
+import { trackPurchaseConversion } from "./google-ads.js";
 
 const state = {
   finish: "combo",
@@ -533,7 +533,6 @@ function setupMotion() {
   nodes.forEach((node) => observer.observe(node));
 }
 
-setupGoogleAds();
 document.getElementById("mode-panel").innerHTML = `<p>${modes.pressure}</p>`;
 bind();
 bindOrderForm();

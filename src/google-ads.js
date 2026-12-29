@@ -1,40 +1,22 @@
-// Google Ads conversion tracking. Replace both placeholders with the real values
-// from Google Ads (the "send_to" value is AW-XXXXXXXXX/CONVERSION_LABEL).
-// While either placeholder is still here, the Google tag is not loaded.
+// Google Ads purchase conversion. The gtag.js loader for this conversionId is in index.html.
 export const GOOGLE_ADS = {
-  conversionId: "AW-XXXXXXXXX",
-  conversionLabel: "CONVERSION_LABEL",
+  conversionId: "AW-18663808431",
+  conversionLabel: "hO2YCJqOydcdEK-7zMNF",
 };
 
-const { conversionId, conversionLabel } = GOOGLE_ADS;
-const hasConversionId = /^AW-\d+$/.test(conversionId);
-const hasConversionLabel = Boolean(conversionLabel) && conversionLabel !== "CONVERSION_LABEL";
-const configured = hasConversionId && hasConversionLabel;
-
-let tagLoaded = false;
-
-export function setupGoogleAds() {
-  if (!configured || tagLoaded) return;
-  tagLoaded = true;
-
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function gtag() {
-    window.dataLayer.push(arguments);
-  };
-
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(conversionId)}`;
-  document.head.appendChild(script);
-
-  window.gtag("js", new Date());
-  window.gtag("config", conversionId);
+function newTransactionId() {
+  if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
 export function trackPurchaseConversion(price) {
-  if (!tagLoaded) return;
+  if (typeof window.gtag !== "function") return;
 
-  const params = { send_to: `${conversionId}/${conversionLabel}` };
+  const params = {
+    send_to: `${GOOGLE_ADS.conversionId}/${GOOGLE_ADS.conversionLabel}`,
+    transaction_id: newTransactionId(),
+  };
   const value = Number(price);
   if (Number.isFinite(value) && value > 0) {
     params.value = value;
