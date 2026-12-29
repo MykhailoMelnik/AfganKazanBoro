@@ -14,7 +14,7 @@ const TARGETS = [
 ];
 
 const SALESDRIVE_ORDERS_URL = "https://picnic-shop.salesdrive.me/api/orders";
-const SALESDRIVE_SOURCE = "afgan-kazan-boro.vercel.app";
+const SALESDRIVE_SOURCE = "borokazan.com";
 
 function clean(value, max) {
   return String(value || "")
