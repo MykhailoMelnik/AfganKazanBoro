@@ -1,4 +1,5 @@
 import { products } from "./products.js";
+import { trackPurchaseConversion } from "./google-ads.js";
 
 const state = {
   finish: "combo",
@@ -318,7 +319,12 @@ function bindOrderForm() {
         volume: product.volume,
         price: product.price,
       }),
-    }).catch(() => {});
+    })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((payload) => {
+        if (payload?.ok === true) trackPurchaseConversion(product.price);
+      })
+      .catch(() => {});
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !document.getElementById("order-modal").hidden) {
